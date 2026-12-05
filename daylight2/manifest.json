@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Daylight Focus Companion",
+  "version": "1.0.1",
+  "description": "Block selected distracting websites during Daylight focus sessions.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Daylight Focus"
+  }
+}

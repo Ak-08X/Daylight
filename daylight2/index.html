@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="A calmer, more personal study routine for every kind of student.">
+  <title>Daylight — Study with intention</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" data-view-target="overview" aria-label="Daylight overview">
+        <span class="brand-mark">d</span><span>daylight<span class="brand-period">.</span></span>
+      </a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-view-target="overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#schedule" data-view-target="schedule"><span>▦</span> My schedule</a>
+        <a class="nav-link" href="#tasks" data-view-target="tasks"><span>☑</span> To-do list</a>
+        <a class="nav-link" href="#focus" data-view-target="focus"><span>◎</span> Focus room</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sleep-card"><span class="sleep-icon">☾</span><div><strong>Sleep matters</strong><p>Aim for 8 hours tonight.</p></div></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>My study space</strong><small>One day at a time</small></div><span class="profile-dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <a class="mobile-brand" href="#overview" data-view-target="overview"><span class="brand-mark">d</span> daylight<span class="brand-period">.</span></a>
+        <span class="date-label" id="todayDate"></span>
+        <button class="icon-button" id="themeButton" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+      </header>
+
+      <section class="page-view active" id="view-overview" data-page-view="overview">
+        <section class="welcome">
+          <div><p class="eyebrow">A LITTLE PROGRESS GOES A LONG WAY</p><h1>Make today <span>count.</span></h1><p class="welcome-copy">A calmer plan for a clearer mind. You’ve got this.</p></div>
+          <div class="sun-art" aria-hidden="true"><span>☀</span></div>
+        </section>
+        <section class="stats-grid" aria-label="Daily progress">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon mint">✓</span></div><div class="stat-value"><strong id="taskProgress">0/0</strong><span>today</span></div><div class="progress-track"><div class="progress-fill" id="taskProgressBar"></div></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Focus time</span><span class="stat-icon lavender">◷</span></div><div class="stat-value"><strong id="focusTotal">0 min</strong><span>today</span></div><p class="stat-note">Every focused minute adds up.</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Next up</span><span class="stat-icon peach">↗</span></div><div class="next-up"><strong id="nextTitle">Plan your day</strong><span id="nextTime">Add a block below</span></div><button class="text-button next-link" data-view-target="schedule">Open schedule →</button></article>
+        </section>
+
+        <section class="panel weekly-panel" aria-labelledby="weeklyTitle">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR MOMENTUM</p><h2 id="weeklyTitle">This week</h2></div>
+            <form class="goal-form" id="goalForm"><label for="weeklyGoalInput">Weekly goal</label><input id="weeklyGoalInput" type="number" min="30" max="3000" step="30" aria-label="Weekly focus goal in minutes"><span>min</span><button type="submit">Save</button></form>
+          </div>
+          <div class="weekly-summary"><strong id="weeklyMinutes">0 min</strong><span>of <span id="weeklyGoalLabel">300 min</span> goal</span></div>
+          <div class="progress-track weekly-track"><div class="progress-fill" id="weeklyProgressBar"></div></div>
+          <div class="weekly-chart" id="weeklyChart" role="img" aria-label="Focus minutes for the last seven days"></div>
+        </section>
+        <div class="overview-actions"><button class="action-card" data-view-target="tasks"><span class="action-icon mint">☑</span><span><strong>Plan your next step</strong><small>Add or check off a task</small></span><span class="action-arrow">→</span></button><button class="action-card" data-view-target="focus"><span class="action-icon lavender">◎</span><span><strong>Start a focus session</strong><small>Work in a calm, timed block</small></span><span class="action-arrow">→</span></button></div>
+      </section>
+
+      <section class="page-view" id="view-schedule" data-page-view="schedule">
+        <div class="page-heading"><p class="eyebrow">YOUR DAY, YOUR PACE</p><h1>My schedule</h1><p>Make a plan that fits your life. Add, remove, and arrange blocks around what matters to you.</p></div>
+        <section class="panel schedule-panel">
+          <div class="panel-heading"><div><h2>Daily timetable</h2><p class="panel-description">Your activities are yours to customize.</p></div><button class="text-button" id="addBlockButton">＋ Add block</button></div>
+          <div class="schedule-list" id="scheduleList"></div>
+          <div class="panel-tip"><span>✳</span> Leave room for meals, movement, and breaks.</div>
+        </section>
+      </section>
+
+      <section class="page-view" id="view-tasks" data-page-view="tasks">
+        <div class="page-heading"><p class="eyebrow">SMALL STEPS ADD UP</p><h1>To-do list</h1><p>Choose a few important tasks. You can change priorities as your day changes.</p></div>
+        <section class="panel tasks-panel">
+          <div class="panel-heading"><div><h2>Today’s tasks</h2><p class="panel-description">Check a task when it’s done. Your progress saves on this device.</p></div><span class="task-count" id="taskCount">0 tasks</span></div>
+          <form class="task-form" id="taskForm"><label class="sr-only" for="taskInput">Add a task</label><input id="taskInput" type="text" placeholder="Add something to do…" maxlength="90" required><select id="taskPriority" aria-label="Task priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select><button class="add-task-button" aria-label="Add task">＋</button></form>
+          <div class="task-list" id="taskList"></div><p class="empty-hint" id="taskEmpty">No tasks yet. Add one small thing to start.</p>
+          <div class="task-footer"><span>Tip: pick one high-priority task to start with.</span><button class="text-button" data-view-target="focus">Go to focus room →</button></div>
+        </section>
+      </section>
+
+      <section class="page-view" id="view-focus" data-page-view="focus">
+        <div class="page-heading"><p class="eyebrow">ONE THING AT A TIME</p><h1>Focus room</h1><p>Work in a focused block, then step away for a real break. Adjust the session lengths to suit you.</p></div>
+        <section class="focus-card" aria-labelledby="focusTitle">
+          <div class="focus-header"><div><p class="eyebrow">YOUR NEXT SESSION</p><h2 id="focusTitle">A little focus, then a little rest.</h2></div><span class="focus-spark">✳</span></div>
+          <p class="focus-subtitle" id="timerMode">Ready when you are.</p>
+          <div class="timer" id="timerDisplay" aria-live="polite">25:00</div>
+          <div class="timer-controls"><button class="timer-start" id="timerToggle">Start focus</button><button class="timer-reset" id="timerReset" aria-label="Reset timer">↺</button></div>
+          <div class="timer-settings"><label>Focus minutes <select id="focusLength"><option value="25">25 min</option><option value="40">40 min</option><option value="50">50 min</option></select></label><label>Break minutes <select id="breakLength"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option></select></label></div>
+          <div class="focus-footer"><label class="focus-switch"><input type="checkbox" id="focusMode"><span class="switch"></span><span>Distraction guard</span></label><label class="focus-switch"><input type="checkbox" id="alarmEnabled" checked><span class="switch"></span><span>Break alarm</span></label><span>Alarm sounds when a session ends</span></div>
+        </section>
+        <section class="focus-note panel"><span class="note-icon">☕</span><div><strong>Breaks are part of the plan</strong><p>Stand up, stretch, drink water, or look away from your screen during your break.</p></div></section>
+        <section class="focus-extras">
+          <article class="panel extra-panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR SOUNDTRACK</p><h2>Focus music</h2></div><span class="extra-symbol">♫</span></div>
+            <p class="panel-description">Paste a Spotify song, album or playlist link to keep it close while you focus.</p>
+            <div class="spotify-row"><input id="spotifyLink" type="url" placeholder="https://open.spotify.com/playlist/…" aria-label="Spotify link"><button id="loadSpotify" type="button">Load</button></div>
+            <div class="spotify-frame-wrap" id="spotifyFrameWrap"><div class="spotify-placeholder">Your Spotify player will appear here.</div></div>
+            <p class="tiny-note">Spotify playback is provided by Spotify's embedded player. Some tracks require opening Spotify or signing in.</p>
+          </article>
+          <article class="panel extra-panel">
+            <div class="panel-heading"><div><p class="eyebrow">STAY IN YOUR ZONE</p><h2>Website blocker</h2></div><span class="extra-symbol">⌁</span></div>
+            <p class="panel-description">Add distracting sites. The Chrome extension blocks them while a focus timer runs.</p>
+            <div class="blocker-add"><input id="siteInput" type="text" placeholder="youtube.com" aria-label="Website to block"><button id="addSite" type="button">＋ Add</button></div>
+            <div class="blocked-sites" id="blockedSites"></div>
+            <div class="blocker-status" id="blockerStatus">Chrome extension not detected. Install Daylight's extension to enforce website blocking.</div>
+            <label class="focus-switch blocker-switch"><input type="checkbox" id="blockDuringFocus" checked><span class="switch"></span><span>Block these sites during focus</span></label>
+            <button class="cancel-block" id="cancelBlock" type="button">Cancel active website block</button>
+          </article>
+          <article class="panel extra-panel notification-panel">
+            <div class="panel-heading"><div><p class="eyebrow">A LITTLE ANIME ENERGY</p><h2>Notifications & alarm</h2></div><span class="extra-symbol">✦</span></div>
+            <label class="setting-line">Notification style<select id="notificationStyle"><option value="anime">Anime motivation</option><option value="minimal">Minimal</option><option value="quest">RPG quest</option></select></label>
+            <label class="setting-line">Alarm sound<select id="alarmSound"><option value="chime">Soft chime</option><option value="digital">Digital pulse</option><option value="bell">Bell</option><option value="silent">Silent</option></select></label>
+            <label class="setting-line">Custom message<input id="customMessage" type="text" maxlength="100" placeholder="Your next level starts now…"></label>
+            <button id="testNotification" class="test-notification" type="button">Preview notification</button>
+          </article>
+        </section>
+      </section>
+
+      <footer>Made for your goals, at your pace. <span>✳</span></footer>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview" data-view-target="overview"><span>◫</span><small>Home</small></a>
+      <a class="nav-link" href="#schedule" data-view-target="schedule"><span>▦</span><small>Schedule</small></a>
+      <a class="nav-link" href="#tasks" data-view-target="tasks"><span>☑</span><small>Tasks</small></a>
+      <a class="nav-link" href="#focus" data-view-target="focus"><span>◎</span><small>Focus</small></a>
+    </nav>
+  </div>
+  <aside class="mini-player" id="miniPlayer" aria-label="Focus mini player" hidden>
+    <div class="mini-art">✦</div><div class="mini-info"><strong id="miniTitle">Focus session</strong><span id="miniSubtitle">Stay in your zone</span></div>
+    <strong class="mini-time" id="miniTime">25:00</strong>
+    <button id="miniPause" type="button" aria-label="Pause timer">Ⅱ</button><button id="miniExpand" type="button" aria-label="Open focus room">↗</button>
+  </aside>
+</body>
+</html>
